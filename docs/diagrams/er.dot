@@ -1,0 +1,29 @@
+digraph ER {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.6, ranksep=1.6, fontname="DejaVu Sans"];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=12];
+  edge  [fontname="DejaVu Sans", fontsize=11, color="#12355b", penwidth=1.6];
+
+  departments [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#12355b">
+    <tr><td colspan="3" bgcolor="#12355b"><font color="white"><b>departments</b></font></td></tr>
+    <tr><td bgcolor="#e8eef6" port="pk"><b>PK</b></td><td align="left"><b>department_id</b></td><td align="left">SERIAL</td></tr>
+    <tr><td></td><td align="left">department_name</td><td align="left">VARCHAR(100) NOT NULL UNIQUE</td></tr>
+    <tr><td></td><td align="left">location</td><td align="left">VARCHAR(100)</td></tr>
+  </table>>];
+
+  employees [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#12355b">
+    <tr><td colspan="3" bgcolor="#12355b"><font color="white"><b>employees</b></font></td></tr>
+    <tr><td bgcolor="#e8eef6"><b>PK</b></td><td align="left"><b>employee_id</b></td><td align="left">SERIAL</td></tr>
+    <tr><td></td><td align="left">first_name</td><td align="left">VARCHAR(50) NOT NULL</td></tr>
+    <tr><td></td><td align="left">last_name</td><td align="left">VARCHAR(50) NOT NULL</td></tr>
+    <tr><td></td><td align="left">email</td><td align="left">VARCHAR(100) UNIQUE</td></tr>
+    <tr><td></td><td align="left">phone</td><td align="left">VARCHAR(20)</td></tr>
+    <tr><td></td><td align="left">position</td><td align="left">VARCHAR(100) NOT NULL</td></tr>
+    <tr><td></td><td align="left">hire_date</td><td align="left">DATE NOT NULL</td></tr>
+    <tr><td></td><td align="left">salary</td><td align="left">NUMERIC(10,2) CHECK (salary &gt;= 0)</td></tr>
+    <tr><td bgcolor="#fdf1d6"><b>FK</b></td><td align="left"><b>department_id</b></td><td align="left" port="fk">INTEGER NOT NULL</td></tr>
+  </table>>];
+
+  employees:fk:e -> departments:pk:w [arrowhead=teetee, arrowtail=crowodot, dir=both, label="  працює в  \n  N : 1  "];
+}

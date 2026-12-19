@@ -1,0 +1,76 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=0.35, ranksep=0.55, fontname="DejaVu Sans", newrank=true, pad=0.3];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9, color="#333333"];
+subgraph cluster_ui { label="пакет ui"; style="rounded,filled"; fillcolor="#fbf3ea"; color="#9aa7b5"; fontsize=12;
+  MainApp [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#8a4b0f"><font color="white"><b>MainApp</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+ start(stage: Stage)<br/>- showLogin() / showMain()</td></tr></table>>];
+  AppContext [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#8a4b0f"><font color="white"><b>AppContext</b></font></td></tr><tr><td align="left" balign="left">- departmentService<br/>- employeeService<br/>- dataExchangeService</td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+  LoginController [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#8a4b0f"><font color="white"><i>«FXML controller»</i><br/><b>LoginController</b></font></td></tr><tr><td align="left" balign="left">- hostField, portField, …</td></tr><tr><td align="left" balign="left">- onConnect()</td></tr></table>>];
+  MainController [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#8a4b0f"><font color="white"><i>«FXML controller»</i><br/><b>MainController</b></font></td></tr><tr><td align="left" balign="left">- employeeTable: TableView<br/>- departmentTable: TableView<br/>- payrollChart: BarChart</td></tr><tr><td align="left" balign="left">- onSearch() / onTransfer()<br/>- onCalculatePayroll()<br/>~ exportTo(f) / importFrom(f)</td></tr></table>>];
+  FormDialog [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#8a4b0f"><font color="white"><i>«abstract»</i><br/><b>FormDialog&lt;T&gt;</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"># buildResult(): T {abstract}</td></tr></table>>];
+  EmployeeDialog [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#8a4b0f"><font color="white"><b>EmployeeDialog</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"># buildResult(): Employee</td></tr></table>>];
+  DepartmentDialog [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#8a4b0f"><font color="white"><b>DepartmentDialog</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"># buildResult(): Department</td></tr></table>>];
+  TransferDialog [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#8a4b0f"><font color="white"><b>TransferDialog</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"># buildResult(): Department</td></tr></table>>];
+}
+subgraph cluster_service { label="пакет service"; style="rounded,filled"; fillcolor="#eaf6ef"; color="#9aa7b5"; fontsize=12;
+  DepartmentService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#2e7d4f"><font color="white"><b>DepartmentService</b></font></td></tr><tr><td align="left" balign="left">- dao: DepartmentDao</td></tr><tr><td align="left" balign="left">+ getAll()<br/>+ save(d: Department)<br/>+ delete(d: Department)<br/>+ validate(d) {static}</td></tr></table>>];
+  EmployeeService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#2e7d4f"><font color="white"><b>EmployeeService</b></font></td></tr><tr><td align="left" balign="left">- dao: EmployeeDao</td></tr><tr><td align="left" balign="left">+ search(f: EmployeeFilter)<br/>+ save(e) / delete(e)<br/>+ transfer(e: Employee, to: Department)<br/>+ payroll(d: Department): PayrollSummary<br/>+ validate(e) {static}</td></tr></table>>];
+  DataExchangeService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#2e7d4f"><font color="white"><b>DataExchangeService</b></font></td></tr><tr><td align="left" balign="left">- departmentDao, employeeDao<br/>- exchangeDao: DataExchangeDao</td></tr><tr><td align="left" balign="left">+ exportTo(file: Path): DataSnapshot<br/>+ importFrom(file: Path): ImportResult<br/>+ validate(s: DataSnapshot) {static}</td></tr></table>>];
+}
+subgraph cluster_dao { label="пакет dao"; style="rounded,filled"; fillcolor="#eaf1fb"; color="#9aa7b5"; fontsize=12;
+  CrudDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#1f5fa8"><font color="white"><i>«interface»</i><br/><b>CrudDao&lt;T, ID&gt;</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+ findAll(): List&lt;T&gt;<br/>+ findById(id: ID): Optional&lt;T&gt;<br/>+ insert(e: T): ID<br/>+ update(e: T): boolean<br/>+ delete(id: ID): boolean</td></tr></table>>];
+  DepartmentDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#1f5fa8"><font color="white"><i>«interface»</i><br/><b>DepartmentDao</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+ countEmployees(id: int): int</td></tr></table>>];
+  EmployeeDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#1f5fa8"><font color="white"><i>«interface»</i><br/><b>EmployeeDao</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+ findByFilter(f: EmployeeFilter): List&lt;Employee&gt;<br/>+ updateDepartment(empId, deptId): boolean<br/>+ payrollByDepartment(id): Optional&lt;PayrollSummary&gt;<br/>+ payrollForAllDepartments(): List&lt;PayrollSummary&gt;</td></tr></table>>];
+  DataExchangeDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#1f5fa8"><font color="white"><i>«interface»</i><br/><b>DataExchangeDao</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+ merge(depts, emps): ImportResult</td></tr></table>>];
+  ConnectionProvider [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#1f5fa8"><font color="white"><i>«interface»</i><br/><b>ConnectionProvider</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+ getConnection(): Connection</td></tr></table>>];
+  JdbcDepartmentDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#12355b"><font color="white"><b>JdbcDepartmentDao</b></font></td></tr><tr><td align="left" balign="left">- connections: ConnectionProvider</td></tr><tr><td align="left" balign="left">SQL через PreparedStatement</td></tr></table>>];
+  JdbcEmployeeDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#12355b"><font color="white"><b>JdbcEmployeeDao</b></font></td></tr><tr><td align="left" balign="left">- connections: ConnectionProvider</td></tr><tr><td align="left" balign="left">- escapeLike(s): String<br/>- map(rs: ResultSet): Employee</td></tr></table>>];
+  JdbcDataExchangeDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#12355b"><font color="white"><b>JdbcDataExchangeDao</b></font></td></tr><tr><td align="left" balign="left">- connections: ConnectionProvider</td></tr><tr><td align="left" balign="left">транзакція: commit / rollback</td></tr></table>>];
+}
+subgraph cluster_model { label="пакет model"; style="rounded,filled"; fillcolor="#f2f4f7"; color="#9aa7b5"; fontsize=12;
+  Department [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#12355b"><font color="white"><b>Department</b></font></td></tr><tr><td align="left" balign="left">- id: Integer<br/>- name: String<br/>- location: String</td></tr><tr><td align="left" balign="left">+ getters / setters<br/>+ toString(): String</td></tr></table>>];
+  Employee [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#12355b"><font color="white"><b>Employee</b></font></td></tr><tr><td align="left" balign="left">- id: Integer<br/>- firstName, lastName: String<br/>- email, phone, position: String<br/>- hireDate: LocalDate<br/>- salary: BigDecimal<br/>- departmentId: Integer<br/>- departmentName: String</td></tr><tr><td align="left" balign="left">+ getFullName(): String<br/>+ getters / setters</td></tr></table>>];
+  EmployeeFilter [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#12355b"><font color="white"><i>«record»</i><br/><b>EmployeeFilter</b></font></td></tr><tr><td align="left" balign="left">nameQuery: String<br/>minSalary, maxSalary: BigDecimal<br/>departmentId: Integer<br/>salarySort: SortOrder</td></tr><tr><td align="left" balign="left">+ empty(): EmployeeFilter</td></tr></table>>];
+  PayrollSummary [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#12355b"><font color="white"><i>«record»</i><br/><b>PayrollSummary</b></font></td></tr><tr><td align="left" balign="left">departmentName: String<br/>employeeCount: int<br/>totalFund, averageSalary: BigDecimal<br/>minSalary, maxSalary: BigDecimal</td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+  DataSnapshot [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#12355b"><font color="white"><b>DataSnapshot</b></font></td></tr><tr><td align="left" balign="left">- exportedAt: LocalDateTime<br/>- departments: List&lt;Department&gt;<br/>- employees: List&lt;Employee&gt;</td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+}
+subgraph cluster_util { label="пакет util"; style="rounded,filled"; fillcolor="#f2f4f7"; color="#9aa7b5"; fontsize=12;
+  ConnectionManager [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#5b6675"><font color="white"><i>«singleton»</i><br/><b>ConnectionManager</b></font></td></tr><tr><td align="left" balign="left">- url, user: String<br/>- password: char[]</td></tr><tr><td align="left" balign="left">+ getInstance()<br/>+ configure(url, user, pwd)<br/>+ getConnection(): Connection</td></tr></table>>];
+  Validator [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" color="#12355b"><tr><td bgcolor="#5b6675"><font color="white"><i>«utility»</i><br/><b>Validator</b></font></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+ personName(), email(), phone()<br/>+ salary(), salaryRange()<br/>+ hireDate()</td></tr></table>>];
+}
+CrudDao -> DepartmentDao [dir=back, arrowtail=onormal];
+CrudDao -> EmployeeDao [dir=back, arrowtail=onormal];
+DepartmentDao -> JdbcDepartmentDao [dir=back, arrowtail=onormal, style=dashed];
+EmployeeDao -> JdbcEmployeeDao [dir=back, arrowtail=onormal, style=dashed];
+DataExchangeDao -> JdbcDataExchangeDao [dir=back, arrowtail=onormal, style=dashed];
+JdbcDepartmentDao -> ConnectionProvider [arrowhead=vee, label=""];
+JdbcEmployeeDao -> ConnectionProvider [arrowhead=vee, label=""];
+JdbcDataExchangeDao -> ConnectionProvider [arrowhead=vee, label=""];
+DepartmentService -> DepartmentDao [arrowhead=vee, label=""];
+EmployeeService -> EmployeeDao [arrowhead=vee, label=""];
+DataExchangeService -> DataExchangeDao [arrowhead=vee, label=""];
+DataExchangeService -> DepartmentDao [arrowhead=vee, style=dashed, color="#888888", label=""];
+DataExchangeService -> EmployeeDao [arrowhead=vee, style=dashed, color="#888888", label=""];
+FormDialog -> EmployeeDialog [dir=back, arrowtail=onormal];
+FormDialog -> DepartmentDialog [dir=back, arrowtail=onormal];
+FormDialog -> TransferDialog [dir=back, arrowtail=onormal];
+DepartmentService -> AppContext [dir=back, arrowtail=diamond, arrowhead=none];
+EmployeeService -> AppContext [dir=back, arrowtail=diamond, arrowhead=none];
+DataExchangeService -> AppContext [dir=back, arrowtail=diamond, arrowhead=none];
+MainController -> AppContext [arrowhead=vee, label=""];
+MainApp -> MainController [arrowhead=vee, style=dashed, color="#888888", label="створює"];
+MainApp -> LoginController [arrowhead=vee, style=dashed, color="#888888", label="створює"];
+MainController -> EmployeeDialog [arrowhead=vee, style=dashed, color="#888888", label=""];
+MainController -> TransferDialog [arrowhead=vee, style=dashed, color="#888888", label=""];
+MainController -> DepartmentDialog [arrowhead=vee, style=dashed, color="#888888", label=""];
+LoginController -> ConnectionManager [arrowhead=vee, style=dashed, color="#888888", label=""];
+AppContext -> ConnectionManager [arrowhead=vee, style=dashed, color="#888888", label=""];
+EmployeeService -> Validator [arrowhead=vee, style=dashed, color="#888888", label=""];
+JdbcEmployeeDao -> Employee [arrowhead=vee, style=dashed, color="#888888", label=""];
+JdbcEmployeeDao -> PayrollSummary [arrowhead=vee, style=dashed, color="#888888", label=""];
+JdbcDepartmentDao -> Department [arrowhead=vee, style=dashed, color="#888888", label=""];
+EmployeeDao -> EmployeeFilter [arrowhead=vee, style=dashed, color="#888888", label=""];
+DataSnapshot -> Department [arrowhead=odiamond, dir=back, arrowtail=odiamond, arrowhead=vee, label="0..*"];
+DataSnapshot -> Employee [dir=back, arrowtail=odiamond, arrowhead=vee, label="0..*"];
+Employee -> Department [arrowhead=vee, label="departmentId"];
+}

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ua.sumdu.staff.ui.MainController" styleClass="main-root">
+    <top>
+        <MenuBar>
+            <Menu text="Файл">
+                <MenuItem text="Експорт у JSON…" onAction="#onExport" accelerator="Shortcut+E"/>
+                <MenuItem text="Імпорт з JSON…" onAction="#onImport" accelerator="Shortcut+I"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Оновити дані" onAction="#onRefreshAll" accelerator="F5"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Вихід" onAction="#onExit"/>
+            </Menu>
+            <Menu text="Довідка">
+                <MenuItem text="Про програму" onAction="#onAbout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <center>
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Працівники">
+                <BorderPane>
+                    <top>
+                        <VBox styleClass="filter-panel" spacing="8">
+                            <Label text="Пошук і фільтрація" styleClass="section-title"/>
+                            <FlowPane hgap="10" vgap="8">
+                                <Label text="Ім'я:"/>
+                                <TextField fx:id="nameSearchField" promptText="ім'я або фрагмент" prefWidth="160"
+                                           onAction="#onSearch"/>
+                                <Label text="ЗП від:"/>
+                                <TextField fx:id="minSalaryField" promptText="мін." prefWidth="90" onAction="#onSearch"/>
+                                <Label text="до:"/>
+                                <TextField fx:id="maxSalaryField" promptText="макс." prefWidth="90" onAction="#onSearch"/>
+                                <Label text="Підрозділ:"/>
+                                <ComboBox fx:id="departmentFilterBox" prefWidth="190"/>
+                                <Label text="Сортування:"/>
+                                <ComboBox fx:id="sortBox" prefWidth="170"/>
+                                <Button text="Знайти" styleClass="primary" onAction="#onSearch" defaultButton="true"/>
+                                <Button text="Скинути" onAction="#onResetFilter"/>
+                            </FlowPane>
+                        </VBox>
+                    </top>
+                    <center>
+                        <TableView fx:id="employeeTable">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                            <placeholder><Label text="Немає працівників, що відповідають умовам"/></placeholder>
+                        </TableView>
+                    </center>
+                    <bottom>
+                        <HBox styleClass="action-bar" spacing="8" alignment="CENTER_LEFT">
+                            <Button text="Додати" onAction="#onAddEmployee"/>
+                            <Button fx:id="editEmployeeButton" text="Редагувати" onAction="#onEditEmployee"/>
+                            <Button fx:id="deleteEmployeeButton" text="Видалити" styleClass="danger"
+                                    onAction="#onDeleteEmployee"/>
+                            <Separator orientation="VERTICAL"/>
+                            <Button fx:id="transferButton" text="Перевести до підрозділу…" onAction="#onTransfer"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="employeeSummaryLabel" styleClass="muted"/>
+                        </HBox>
+                    </bottom>
+                </BorderPane>
+            </Tab>
+
+            <Tab text="Підрозділи">
+                <BorderPane>
+                    <center>
+                        <TableView fx:id="departmentTable">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                            <placeholder><Label text="Підрозділів ще немає"/></placeholder>
+                        </TableView>
+                    </center>
+                    <bottom>
+                        <HBox styleClass="action-bar" spacing="8" alignment="CENTER_LEFT">
+                            <Button text="Додати" onAction="#onAddDepartment"/>
+                            <Button fx:id="editDepartmentButton" text="Редагувати" onAction="#onEditDepartment"/>
+                            <Button fx:id="deleteDepartmentButton" text="Видалити" styleClass="danger"
+                                    onAction="#onDeleteDepartment"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="departmentSummaryLabel" styleClass="muted"/>
+                        </HBox>
+                    </bottom>
+                </BorderPane>
+            </Tab>
+
+            <Tab text="Фонд заробітної плати">
+                <HBox spacing="16">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <VBox spacing="12" prefWidth="460" minWidth="440">
+                        <Label text="Фонд ЗП вибраного підрозділу" styleClass="section-title"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="payrollDepartmentBox" prefWidth="290" promptText="Оберіть підрозділ"/>
+                            <Button text="Розрахувати" styleClass="primary" onAction="#onCalculatePayroll"/>
+                        </HBox>
+                        <GridPane fx:id="payrollCard" styleClass="card" hgap="14" vgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="190"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="Підрозділ:" GridPane.rowIndex="0"/>
+                            <Label fx:id="pDeptLabel" styleClass="value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <Label text="Кількість працівників:" GridPane.rowIndex="1"/>
+                            <Label fx:id="pCountLabel" styleClass="value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            <Label text="Загальний фонд ЗП:" GridPane.rowIndex="2"/>
+                            <Label fx:id="pTotalLabel" styleClass="value-big" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                            <Label text="Середня ЗП:" GridPane.rowIndex="3"/>
+                            <Label fx:id="pAvgLabel" styleClass="value" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            <Label text="Мінімальна ЗП:" GridPane.rowIndex="4"/>
+                            <Label fx:id="pMinLabel" styleClass="value" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                            <Label text="Максимальна ЗП:" GridPane.rowIndex="5"/>
+                            <Label fx:id="pMaxLabel" styleClass="value" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                            <Label text="Частка в загальному фонді ЗП:" GridPane.rowIndex="6"/>
+                            <Label fx:id="pShareLabel" styleClass="value" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                        </GridPane>
+                        <Label fx:id="companyTotalLabel" styleClass="muted" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="Фонд ЗП за підрозділами" styleClass="section-title"/>
+                        <BarChart fx:id="payrollChart" legendVisible="false" animated="false" VBox.vgrow="ALWAYS">
+                            <xAxis><CategoryAxis side="BOTTOM"/></xAxis>
+                            <yAxis><NumberAxis side="LEFT" label="грн"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="connectionLabel"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel"/>
+        </HBox>
+    </bottom>
+</BorderPane>

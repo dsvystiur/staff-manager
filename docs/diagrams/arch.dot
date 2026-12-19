@@ -1,0 +1,16 @@
+digraph A {
+ graph [rankdir=TB, bgcolor=white, nodesep=0.4, ranksep=0.45, fontname="DejaVu Sans", pad=0.3];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=13, width=6.2, height=0.75, penwidth=0];
+ edge [color="#12355b", penwidth=1.6, arrowsize=0.8];
+ ui   [label=<<b>Представлення (ui)</b><br/><font point-size="11">JavaFX: FXML-вікна, контролери, діалоги, Background (фонові потоки)</font>>, fillcolor="#f6e3cf"];
+ svc  [label=<<b>Бізнес-логіка (service)</b><br/><font point-size="11">валідація, пошук/фільтр, переведення, фонд ЗП, JSON експорт/імпорт</font>>, fillcolor="#d8efe1"];
+ dao  [label=<<b>Доступ до даних (dao)</b><br/><font point-size="11">інтерфейси DAO + JDBC-реалізації, PreparedStatement, транзакції</font>>, fillcolor="#d9e6f7"];
+ db   [label=<<b>PostgreSQL</b><br/><font point-size="11">таблиці departments, employees</font>>, shape=cylinder, fillcolor="#12355b", fontcolor=white, height=0.9];
+ model[label=<<b>model</b><br/><font point-size="10">Department, Employee,<br/>EmployeeFilter, PayrollSummary,<br/>DataSnapshot</font>>, width=2.4, height=1.4, fillcolor="#eef0f3"];
+ util [label=<<b>util</b><br/><font point-size="10">ConnectionManager,<br/>Validator, JsonMapper,<br/>винятки</font>>, width=2.4, height=1.4, fillcolor="#eef0f3"];
+ ui -> svc -> dao; dao -> db [label="  JDBC", fontname="DejaVu Sans", fontsize=11];
+ {rank=same; svc; model}
+ {rank=same; dao; util}
+ model -> svc [style=dashed, color="#8892a0", arrowhead=none];
+ util -> dao [style=dashed, color="#8892a0", arrowhead=none];
+}

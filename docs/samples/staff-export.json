@@ -1,0 +1,192 @@
+{
+  "application" : "StaffManager",
+  "formatVersion" : 1,
+  "exportedAt" : "2026-12-19T16:57:02",
+  "departments" : [ {
+    "id" : 1,
+    "name" : "Бухгалтерія",
+    "location" : "Суми, корпус А, к. 101"
+  }, {
+    "id" : 3,
+    "name" : "Відділ кадрів",
+    "location" : "Суми, корпус А, к. 112"
+  }, {
+    "id" : 4,
+    "name" : "Відділ продажів",
+    "location" : "Київ, вул. Хрещатик, 10"
+  }, {
+    "id" : 2,
+    "name" : "Відділ розробки ПЗ",
+    "location" : "Суми, корпус Б, к. 305"
+  }, {
+    "id" : 5,
+    "name" : "Служба техпідтримки",
+    "location" : "Суми, корпус Б, к. 210"
+  } ],
+  "employees" : [ {
+    "id" : 4,
+    "firstName" : "Дмитро",
+    "lastName" : "Бондаренко",
+    "email" : "d.bondarenko@company.ua",
+    "phone" : "+380503334455",
+    "position" : "Team Lead",
+    "hireDate" : "2016-06-20",
+    "salary" : 85000.00,
+    "departmentId" : 2,
+    "departmentName" : "Відділ розробки ПЗ"
+  }, {
+    "id" : 14,
+    "firstName" : "Тарас",
+    "lastName" : "Гончаренко",
+    "email" : "t.honcharenko@company.ua",
+    "phone" : "+380665554411",
+    "position" : "Інженер техпідтримки",
+    "hireDate" : "2019-02-11",
+    "salary" : 29000.00,
+    "departmentId" : 5,
+    "departmentName" : "Служба техпідтримки"
+  }, {
+    "id" : 1,
+    "firstName" : "Олена",
+    "lastName" : "Коваленко",
+    "email" : "o.kovalenko@company.ua",
+    "phone" : "+380501112233",
+    "position" : "Головний бухгалтер",
+    "hireDate" : "2015-03-12",
+    "salary" : 42000.00,
+    "departmentId" : 1,
+    "departmentName" : "Бухгалтерія"
+  }, {
+    "id" : 6,
+    "firstName" : "Марія",
+    "lastName" : "Кравченко",
+    "email" : "m.kravchenko@company.ua",
+    "phone" : "+380955556677",
+    "position" : "Java Developer",
+    "hireDate" : "2020-04-13",
+    "salary" : 55000.00,
+    "departmentId" : 2,
+    "departmentName" : "Відділ розробки ПЗ"
+  }, {
+    "id" : 8,
+    "firstName" : "Софія",
+    "lastName" : "Лисенко",
+    "email" : "s.lysenko@company.ua",
+    "phone" : "+380509990011",
+    "position" : "QA Engineer",
+    "hireDate" : "2022-01-17",
+    "salary" : 41000.00,
+    "departmentId" : 2,
+    "departmentName" : "Відділ розробки ПЗ"
+  }, {
+    "id" : 2,
+    "firstName" : "Ірина",
+    "lastName" : "Мельник",
+    "email" : "i.melnyk@company.ua",
+    "phone" : "+380671234567",
+    "position" : "Бухгалтер",
+    "hireDate" : "2019-09-01",
+    "salary" : 26500.00,
+    "departmentId" : 1,
+    "departmentName" : "Бухгалтерія"
+  }, {
+    "id" : 11,
+    "firstName" : "Максим",
+    "lastName" : "Мороз",
+    "email" : "m.moroz@company.ua",
+    "phone" : "+380508887766",
+    "position" : "Керівник відділу продажів",
+    "hireDate" : "2014-05-19",
+    "salary" : 60000.00,
+    "departmentId" : 4,
+    "departmentName" : "Відділ продажів"
+  }, {
+    "id" : 7,
+    "firstName" : "Андрій",
+    "lastName" : "Олійник",
+    "email" : "a.oliinyk@company.ua",
+    "phone" : "+380637778899",
+    "position" : "Junior Java Developer",
+    "hireDate" : "2023-07-03",
+    "salary" : 32000.00,
+    "departmentId" : 5,
+    "departmentName" : "Служба техпідтримки"
+  }, {
+    "id" : 15,
+    "firstName" : "Ігор",
+    "lastName" : "Павленко",
+    "email" : "i.pavlenko@company.ua",
+    "phone" : "+380507771122",
+    "position" : "Інженер техпідтримки",
+    "hireDate" : "2024-01-15",
+    "salary" : 22000.00,
+    "departmentId" : 5,
+    "departmentName" : "Служба техпідтримки"
+  }, {
+    "id" : 12,
+    "firstName" : "Олена",
+    "lastName" : "Петренко",
+    "email" : "o.petrenko@company.ua",
+    "phone" : "+380679998877",
+    "position" : "Менеджер з продажу",
+    "hireDate" : "2020-12-01",
+    "salary" : 30000.00,
+    "departmentId" : 4,
+    "departmentName" : "Відділ продажів"
+  }, {
+    "id" : 13,
+    "firstName" : "Віктор",
+    "lastName" : "Романенко",
+    "email" : "v.romanenko@company.ua",
+    "phone" : "+380931231231",
+    "position" : "Менеджер з продажу",
+    "hireDate" : "2023-03-20",
+    "salary" : 28000.00,
+    "departmentId" : 4,
+    "departmentName" : "Відділ продажів"
+  }, {
+    "id" : 10,
+    "firstName" : "Юлія",
+    "lastName" : "Руденко",
+    "email" : "y.rudenko@company.ua",
+    "phone" : "+380975554433",
+    "position" : "Рекрутер",
+    "hireDate" : "2022-10-10",
+    "salary" : 25000.00,
+    "departmentId" : 3,
+    "departmentName" : "Відділ кадрів"
+  }, {
+    "id" : 9,
+    "firstName" : "Наталія",
+    "lastName" : "Савченко",
+    "email" : "n.savchenko@company.ua",
+    "phone" : "+380662221100",
+    "position" : "HR-менеджер",
+    "hireDate" : "2017-08-28",
+    "salary" : 33000.00,
+    "departmentId" : 3,
+    "departmentName" : "Відділ кадрів"
+  }, {
+    "id" : 5,
+    "firstName" : "Олександр",
+    "lastName" : "Ткаченко",
+    "email" : "o.tkachenko@company.ua",
+    "phone" : "+380672223344",
+    "position" : "Senior Java Developer",
+    "hireDate" : "2018-11-05",
+    "salary" : 72000.00,
+    "departmentId" : 2,
+    "departmentName" : "Відділ розробки ПЗ"
+  }, {
+    "id" : 3,
+    "firstName" : "Андрій",
+    "lastName" : "Шевченко",
+    "email" : "a.shevchenko@company.ua",
+    "phone" : "+380931112244",
+    "position" : "Бухгалтер",
+    "hireDate" : "2021-02-15",
+    "salary" : 24000.00,
+    "departmentId" : 1,
+    "departmentName" : "Бухгалтерія"
+  } ]
+}

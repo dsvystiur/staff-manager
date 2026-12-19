@@ -1,0 +1,42 @@
+{
+  "application" : "StaffManager",
+  "formatVersion" : 1,
+  "exportedAt" : "2026-12-19T15:00:00",
+  "departments" : [ {
+    "id" : 6,
+    "name" : "Юридичний відділ",
+    "location" : "Суми, корпус А, к. 120"
+  }, {
+    "id" : 7,
+    "name" : "Відділ маркетингу",
+    "location" : "Київ, вул. Хрещатик, 10"
+  } ],
+  "employees" : [ {
+    "firstName" : "Богдан",
+    "lastName" : "Литвиненко",
+    "email" : "b.lytvynenko@company.ua",
+    "phone" : "+380501230011",
+    "position" : "Юрисконсульт",
+    "hireDate" : "2021-06-01",
+    "salary" : 39000.00,
+    "departmentId" : 6
+  }, {
+    "firstName" : "Катерина",
+    "lastName" : "Зінченко",
+    "email" : "k.zinchenko@company.ua",
+    "phone" : "+380671230022",
+    "position" : "Маркетолог",
+    "hireDate" : "2022-03-14",
+    "salary" : 34500.00,
+    "departmentId" : 7
+  }, {
+    "firstName" : "Анна",
+    "lastName" : "Карпенко",
+    "email" : "a.karpenko@company.ua",
+    "phone" : "+380931230033",
+    "position" : "SMM-менеджер",
+    "hireDate" : "2024-09-02",
+    "salary" : 27000.00,
+    "departmentId" : 7
+  } ]
+}

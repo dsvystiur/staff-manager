@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ua.sumdu.staff.ui.LoginController"
+      styleClass="login-root" spacing="14" prefWidth="420">
+    <padding><Insets top="26" right="30" bottom="24" left="30"/></padding>
+
+    <Label text="Облік працівників" styleClass="login-title"/>
+    <Label text="Підключення до бази даних PostgreSQL" styleClass="login-subtitle"/>
+
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Хост:" GridPane.rowIndex="0"/>
+        <TextField fx:id="hostField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Порт:" GridPane.rowIndex="1"/>
+        <TextField fx:id="portField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="База даних:" GridPane.rowIndex="2"/>
+        <TextField fx:id="databaseField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Користувач:" GridPane.rowIndex="3"/>
+        <TextField fx:id="userField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Пароль:" GridPane.rowIndex="4"/>
+        <PasswordField fx:id="passwordField" GridPane.rowIndex="4" GridPane.columnIndex="1"
+                       onAction="#onConnect"/>
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Label fx:id="statusLabel" styleClass="muted"/>
+        <Button fx:id="connectButton" text="Підключитися" defaultButton="true"
+                styleClass="primary" onAction="#onConnect"/>
+    </HBox>
+</VBox>
